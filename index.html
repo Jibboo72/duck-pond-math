@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juliette's Duck Pond Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, believing-in-you; a coach, never a test
+   IDEA: a duck pond you visit; each lesson is a pond spot, every finished lesson hatches a duckling
+   PICTURE: big bobbing duckling on pond blue; live pies, bars and shapes inside every question
+   COLOUR and TYPE: pond blue field, duckling yellow, beak orange accent; Fredoka titles, Nunito body
+   LAYOUT: pond band with tabs, duckling pond strip, lesson card grid, one calm practice column */
+:root{color-scheme:light dark;--bg:light-dark(#eaf6fb,#08202f);--pond:light-dark(#2496cc,#0f3d5a);--card:light-dark(#fff,#123349);--ink:light-dark(#0f2f45,#e9f5fb);--soft:light-dark(#4b6a7f,#a9c3d3);--line:light-dark(#cfe6f1,#25536f);--duck:#ffcf2e;--duck2:#f4b400;--beak:#ff7a1a;--good:light-dark(#16794a,#6ad79c);--goodbg:light-dark(#e2f5e9,#113a28);--miss:light-dark(#a8420c,#ffb27a);--missbg:light-dark(#fff0e4,#3a2312);--empty:light-dark(#e3f1f8,#1b425c);--btn:light-dark(#0f5f8a,#ffcf2e);--btnink:light-dark(#fff,#10283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-visible{outline:3px solid var(--beak);outline-offset:2px}
+header{background:var(--pond);color:#fff;padding:clamp(20px,4vw,40px) max(5vw,16px) 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;max-width:1040px;margin:auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05}
+.sub{margin:10px 0 0;opacity:.95;max-width:30em}
+.mascot{width:clamp(110px,22vw,190px);display:block;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.mascot,.hop,.thinking svg{animation:none!important}}
+.tabs{display:flex;gap:8px;max-width:1040px;margin:18px auto 0;flex-wrap:wrap}
+.tab{font:600 17px Fredoka,sans-serif;border:0;border-radius:16px 16px 0 0;padding:12px 22px;min-height:50px;background:rgba(255,255,255,.2);color:#fff}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1040px;margin:auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 64px}
+.pondbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:center;background:var(--card);border-radius:24px;padding:20px 22px;border:2px solid var(--line)}
+.pondbox h2{font-size:26px}.pondbox p{margin:6px 0 0;color:var(--soft)}
+.water{background:linear-gradient(180deg,#7cc8ea,#3aa3d6);border-radius:18px;min-height:96px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:12px}
+.water svg{width:44px;height:38px}
+.water .egg{color:#fff;font-weight:700;align-self:center;margin:auto}
+.grp{font-size:28px;margin:36px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;min-height:100px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--duck2)}
+.card svg{width:72px;height:72px}
+.card h3{font-size:19px}.card p{margin:2px 0 4px;font-size:14px;color:var(--soft);line-height:1.35}
+.stars{color:var(--duck2);font-size:16px;letter-spacing:2px}.stars i{font-style:normal;color:var(--line)}
+.sl{fill:var(--empty);stroke:var(--ink);stroke-width:2}.sl.on{fill:var(--duck)}
+.pie.click .sl{cursor:pointer}.pie.click .sl:hover{fill:#ffe48a}.pie.click .sl.on:hover{fill:var(--duck2)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.back{background:none;border:0;font-weight:800;color:var(--soft);min-height:44px;padding:0 4px}
+.dots{display:flex;gap:6px}.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots .done{background:var(--duck)}.dots .now{background:var(--beak)}
+.qcard{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);border:2px solid var(--line);max-width:720px;margin:auto}
+.kicker{font-weight:800;color:var(--beak);font-size:15px;margin:0 0 6px}
+.q{font-size:clamp(24px,4vw,32px)}
+.learnp{font-size:18px;margin:14px 0 0}
+.vis{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px 0}
+.vis:empty{display:none}
+.pie{width:min(230px,70vw)}
+.barrow{display:flex;align-items:center;gap:12px;width:min(420px,100%)}.bar{flex:1}.bl{font-size:20px;width:3em}
+.shape{width:min(400px,100%);overflow:visible}
+.shape .fill{fill:#bfe6f6;stroke:var(--ink);stroke-width:3}
+:root[data-theme=dark] .shape .fill{fill:#1d5677}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shape .fill{fill:#1d5677}}
+.shape .side{fill:#8fd0ec;stroke:var(--ink);stroke-width:3}.shape .topf{fill:#d9f1fb;stroke:var(--ink);stroke-width:3}
+.grid line{stroke:var(--ink);stroke-opacity:.25;stroke-width:1.5}
+.ray{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.arc{fill:none;stroke:var(--beak);stroke-width:3.5}
+.dash{stroke:var(--beak);stroke-width:3;stroke-dasharray:7 6}
+.lab{fill:var(--ink);font:700 18px Nunito,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:5px;text-anchor:middle;dominant-baseline:middle}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-family:Fredoka,sans-serif}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.answer{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 6px;flex-wrap:wrap}
+.answer input{font:600 24px Fredoka,sans-serif;width:110px;min-height:56px;text-align:center;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.fin{display:flex;flex-direction:column;align-items:center;gap:6px}.fin input{width:90px}.fin i{display:block;width:100px;height:4px;background:var(--ink);border-radius:2px}
+.unit{font-weight:800;font-size:20px}
+.note{text-align:center;color:var(--soft);font-size:14px;margin:4px 0 0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.big{background:var(--btn);color:var(--btnink);border:0;border-radius:16px;font:600 19px Fredoka,sans-serif;padding:12px 28px;min-height:54px}
+.ghost{background:none;border:2px solid var(--line);border-radius:16px;font-weight:800;padding:10px 18px;min-height:54px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%}
+.ch{background:var(--bg);border:3px solid var(--line);border-radius:16px;min-height:72px;font:600 24px Fredoka,sans-serif;padding:8px}
+.ch.right{border-color:var(--good);background:var(--goodbg)}.ch.wrong{border-color:var(--miss);background:var(--missbg);opacity:.7}
+.fb{margin-top:18px;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.fb>svg{width:56px;height:48px}.fb p{margin:0}.fb b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.fb.good{background:var(--goodbg);color:var(--good)}.fb.miss{background:var(--missbg);color:var(--miss)}
+.fb.good p,.fb.miss p,.fb ol{color:var(--ink)}
+.fb ol{margin:6px 0 0;padding-left:1.3em}.fb li{margin:4px 0}
+.fb .vis{width:100%}.fb .shape,.fb .pie{width:100%;max-width:280px}.fb .barrow{width:100%}
+.card .lab{display:none}
+.reset{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px;padding-top:18px;border-top:2px solid var(--line);font-weight:700;color:var(--soft)}
+.hop{animation:hop .6s ease}@keyframes hop{40%{transform:translateY(-10px)}}
+.done-card{text-align:center}.done-card .mascot{margin:0 auto 10px;width:150px}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+/* helper */
+#helper{padding:clamp(20px,3vw,36px) max(5vw,16px) 64px}.hwrap{max-width:720px;margin:auto}
+.hwrap>p{color:var(--soft);margin:8px 0 18px}
+.upl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.upl label{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);border:3px dashed var(--line);border-radius:20px;min-height:84px;font:600 19px Fredoka,sans-serif;cursor:pointer;padding:10px}
+.upl label:hover{border-color:var(--duck2)}
+.upl svg{width:34px;height:34px;flex:none}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#preview{display:none;margin-top:14px;max-height:340px;max-width:100%;border-radius:16px;border:2px solid var(--line)}
+textarea{width:100%;font:17px Nunito,sans-serif;min-height:84px;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink);margin-top:14px;resize:vertical}
+.small{font-size:14px;color:var(--soft)}
+.thinking{display:flex;align-items:center;gap:14px;font-weight:800;margin-top:18px}.thinking svg{width:60px;height:52px;animation:bob 1.2s ease-in-out infinite}
+.hcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:20px}
+.topic{font-weight:800;color:var(--beak);margin:0 0 4px;font-size:15px}
+.hq{font-size:22px;white-space:pre-wrap}
+.idea{margin:10px 0 0;color:var(--soft)}
+.past{margin:14px 0 0;padding-left:1.3em;color:var(--soft)}.past li{margin:4px 0}
+.step h3{font-size:20px;margin-bottom:6px}.step p{margin:8px 0}
+.ask{font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.row input{font:600 20px Fredoka,sans-serif;min-height:52px;width:150px;border:3px solid var(--line);border-radius:14px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.alt{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:10px;white-space:pre-wrap}
+.plist{display:grid;gap:10px;margin-top:12px}
+.plist button{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:56px}
+.plist button b{display:block;font-family:Fredoka,sans-serif;font-weight:600}
+.err{background:var(--missbg);color:var(--ink);border-radius:16px;padding:14px;margin-top:16px}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr) 96px}.mascot{width:96px}.pondbox{grid-template-columns:minmax(0,1fr)}.tab{flex:1;padding:12px 10px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="duck" viewBox="0 0 120 100">
+<ellipse cx="58" cy="93" rx="42" ry="5" fill="#000" opacity=".13"/>
+<path d="M14 58 L2 40 L28 50Z" fill="#f4b400"/>
+<ellipse cx="56" cy="64" rx="44" ry="27" fill="#ffcf2e"/>
+<path d="M18 70 Q56 100 98 66 Q60 86 18 70Z" fill="#f4b400"/>
+<path d="M32 60 Q54 42 76 62 Q54 78 32 60Z" fill="#f4b400"/>
+<circle cx="82" cy="32" r="22" fill="#ffcf2e"/>
+<path d="M99 29 Q119 30 117 37 Q111 45 97 40Z" fill="#ff7a1a"/>
+<circle cx="88" cy="26" r="4.2" fill="#10283a"/><circle cx="89.6" cy="24.6" r="1.5" fill="#fff"/>
+<circle cx="80" cy="39" r="4.5" fill="#ff8f8f" opacity=".55"/>
+<path d="M75 12 Q79 2 87 8" stroke="#f4b400" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header>
+ <div class="top">
+  <div><h1>Juliette's Duck Pond Math</h1><p class="sub">Fractions and shapes, one little paddle at a time. Every lesson you finish hatches a new duckling.</p></div>
+  <svg class="mascot" viewBox="0 0 120 100" role="img" aria-label="A friendly yellow duckling"><use href="#duck"/></svg>
+ </div>
+ <nav class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t-pond" aria-selected="true">Learn &amp; play</button>
+  <button class="tab" role="tab" id="t-helper" aria-selected="false">Homework helper</button>
+ </nav>
+</header>
+<main id="app"></main>
+<section id="helper" hidden>
+ <div class="hwrap">
+  <h2 style="font-size:32px">Homework helper</h2>
+  <p>Take a picture of your homework. The duck reads it and helps you solve it one small step at a time. You do the thinking, the duck gives hints.</p>
+  <div class="upl">
+   <label for="cam" tabindex="0"><svg aria-hidden="true"><use href="#cam"/></svg>Take a photo</label>
+   <label for="pick" tabindex="0"><svg aria-hidden="true"><use href="#pic"/></svg>Choose a photo</label>
+  </div>
+  <input type="file" id="cam" class="sr" accept="image/*" capture="environment">
+  <input type="file" id="pick" class="sr" accept="image/*">
+  <img id="preview" alt="Your homework photo">
+  <textarea id="htext" placeholder="Or type the problem here, like: 2/3 + 1/4  (you can also add a note, like &quot;just number 5&quot;)"></textarea>
+  <div class="actions" style="justify-content:flex-start"><button class="big" id="solve">Help me solve it</button></div>
+  <p class="small">The duck can make mistakes. If something looks off, check with a grown-up or your teacher.</p>
+  <div id="hout" aria-live="polite"></div>
+ </div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const simp=(a,b)=>{const g=gcd(a,b)||1;return[a/g,b/g]};
+const frS=(a,b)=>{const[x,y]=simp(a,b);return y===1?String(x):fr(x,y)};
+const simpLine=(a,b)=>{const[x]=simp(a,b);return x!==a?[`Simplify: ${fr(a,b)} = ${frS(a,b)}.`]:[]};
+const DUCK=(c='')=>`<svg class="${c}" viewBox="0 0 120 100" aria-hidden="true"><use href="#duck"/></svg>`;
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+
+let save={stars:{},ducks:0};
+try{save=Object.assign(save,JSON.parse(localStorage.getItem('jdm1')||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem('jdm1',JSON.stringify(save))}catch(e){}};
+
+/* ---------- pictures ---------- */
+function pie(d,n,click){const c=100,r=88;let s='';
+ for(let i=0;i<d;i++){const a0=i/d*2*Math.PI-Math.PI/2,a1=(i+1)/d*2*Math.PI-Math.PI/2;
+  s+=`<path class="sl${i<n?' on':''}" d="M${c} ${c}L${(c+r*Math.cos(a0)).toFixed(1)} ${(c+r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(1)} ${(c+r*Math.sin(a1)).toFixed(1)}Z"/>`}
+ return `<svg class="pie${click?' click':''}" viewBox="0 0 200 200" role="img" aria-label="Circle cut into ${d} equal pieces">${s}</svg>`}
+function bar(n,d,label=true){let s='';const W=300/d;
+ for(let i=0;i<d;i++)s+=`<rect class="sl${i<n?' on':''}" x="${(i*W+1).toFixed(1)}" y="2" width="${(W-2).toFixed(1)}" height="36" rx="5"/>`;
+ return `<div class="barrow"><svg viewBox="0 0 302 40" class="bar" role="img" aria-label="Bar cut into ${d} parts, ${n} shaded">${s}</svg>${label?`<span class="bl">${fr(n,d)}</span>`:''}</div>`}
+function rectV(l,w,u){const cell=Math.min(260/l,150/w),W=cell*l,H=cell*w,x0=80+(260-W)/2,y0=14;let g='';
+ for(let i=1;i<l;i++)g+=`<line x1="${x0+i*cell}" y1="${y0}" x2="${x0+i*cell}" y2="${y0+H}"/>`;
+ for(let j=1;j<w;j++)g+=`<line x1="${x0}" y1="${y0+j*cell}" x2="${x0+W}" y2="${y0+j*cell}"/>`;
+ return `<svg class="shape" viewBox="0 0 400 ${Math.round(H+56)}" role="img" aria-label="Rectangle ${l} by ${w}"><rect class="fill" x="${x0}" y="${y0}" width="${W}" height="${H}"/><g class="grid">${g}</g><text class="lab" x="${x0+W/2}" y="${y0+H+24}">${l} ${u}</text><text class="lab" x="${x0-12}" y="${y0+H/2}" style="text-anchor:end">${w} ${u}</text></svg>`}
+function triV(b,h,par){const y0=36,y1=166;let pts,hx;
+ if(par){pts=`110,${y0} 310,${y0} 270,${y1} 70,${y1}`;hx=110}else{hx=R(120,230);pts=`70,${y1} 290,${y1} ${hx},${y0}`}
+ return `<svg class="shape" viewBox="0 0 380 210" role="img" aria-label="${par?'Parallelogram':'Triangle'} with base ${b} and height ${h}"><polygon class="fill" points="${pts}"/><line class="dash" x1="${hx}" y1="${y0}" x2="${hx}" y2="${y1}"/><path d="M${hx} ${y1-14}h14v14" fill="none" stroke="var(--beak)" stroke-width="2.5"/><text class="lab" x="${par?170:180}" y="${y1+24}">base ${b} cm</text><text class="lab" x="${hx+16}" y="${(y0+y1)/2}" style="text-anchor:start">height ${h} cm</text></svg>`}
+function angV(deg,show){const cx=150,cy=160,L=120,r=36,t=deg*Math.PI/180,m=t/2;
+ const x2=cx+L*Math.cos(t),y2=cy-L*Math.sin(t);
+ const arc=deg===90?`<path class="arc" d="M${cx+22} ${cy}V${cy-22}H${cx}"/>`:`<path class="arc" d="M${cx+r} ${cy}A${r} ${r} 0 0 0 ${(cx+r*Math.cos(t)).toFixed(1)} ${(cy-r*Math.sin(t)).toFixed(1)}"/>`;
+ return `<svg class="shape" viewBox="0 0 300 185" role="img" aria-label="An angle"><line class="ray" x1="${cx}" y1="${cy}" x2="${cx+L}" y2="${cy}"/><line class="ray" x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>${arc}${show?`<text class="lab" x="${(cx+(r+26)*Math.cos(m)).toFixed(1)}" y="${(cy-(r+26)*Math.sin(m)).toFixed(1)}">${deg}°</text>`:''}</svg>`}
+function lineV(x,right){const cx=150,cy=160,L=120,t=x*Math.PI/180,top=right?90:180,r1=40,r2=56;
+ const ray=(a)=>`<line class="ray" x1="${cx}" y1="${cy}" x2="${(cx+L*Math.cos(a)).toFixed(1)}" y2="${(cy-L*Math.sin(a)).toFixed(1)}"/>`;
+ const T=top*Math.PI/180,pt=(rr,a)=>`${(cx+rr*Math.cos(a)).toFixed(1)} ${(cy-rr*Math.sin(a)).toFixed(1)}`;
+ return `<svg class="shape" viewBox="0 0 300 185" role="img" aria-label="Two angles side by side"><line class="ray" x1="${cx}" y1="${cy}" x2="${cx+L}" y2="${cy}"/>${right?ray(Math.PI/2):`<line class="ray" x1="${cx}" y1="${cy}" x2="${cx-L}" y2="${cy}"/>`}${ray(t)}
+ <path class="arc" d="M${pt(r1,0)}A${r1} ${r1} 0 0 0 ${pt(r1,t)}"/><path class="arc" style="stroke:#2496cc" d="M${pt(r2,t)}A${r2} ${r2} 0 0 0 ${pt(r2,T)}"/>
+ <text class="lab" x="${(cx+(r1+26)*Math.cos(t/2)).toFixed(1)}" y="${(cy-(r1+26)*Math.sin(t/2)).toFixed(1)}">${x}°</text><text class="lab" x="${(cx+(r2+20)*Math.cos((t+T)/2)).toFixed(1)}" y="${(cy-(r2+20)*Math.sin((t+T)/2)).toFixed(1)}">?</text></svg>`}
+function boxV(l,w,h){return `<svg class="shape" viewBox="0 0 330 220" role="img" aria-label="Box ${l} by ${w} by ${h}"><polygon class="topf" points="70,80 230,80 280,40 120,40"/><polygon class="side" points="230,80 280,40 280,140 230,180"/><rect class="fill" x="70" y="80" width="160" height="100"/><text class="lab" x="150" y="202">length ${l} cm</text><text class="lab" x="60" y="130" style="text-anchor:end">${h} cm</text><text class="lab" x="268" y="176" style="text-anchor:start">${w} cm</text></svg>`}
+
+/* ---------- question makers ---------- */
+const gens={
+f1(){const d=pick([2,3,4,5,6,8,10,12]),n=R(1,d-1);
+ if(Math.random()<.5)return{q:'What fraction of the pond pie is shaded yellow?',vis:pie(d,n),type:'frac',ans:[n,d],
+  hint:`Count ALL the pieces for the bottom number. Then count only the yellow ones for the top.`,
+  sol:[`The pie has ${d} equal pieces, so the bottom is ${d}.`,`${n} pieces are yellow, so the top is ${n}.`,`Answer: ${fr(n,d)}`]};
+ return{q:`Tap the pieces to shade ${fr(n,d)} of the pond pie.`,vis:pie(d,0,true),type:'shade',ans:[n,d],
+  hint:`The bottom number says the pie has ${d} pieces. The top number says how many to color in.`,
+  sol:[`${fr(n,d)} means ${n} out of ${d} equal pieces.`,`Tap exactly ${n} pieces to shade them.`],solVis:pie(d,n)}},
+f2(){let b=R(2,6),a=R(1,b-1);[a,b]=simp(a,b);const k=R(2,5);
+ if(Math.random()<.6)return{q:`Fill in the missing top number: ${fr(a,b)} = ${fr('?',b*k)}`,vis:bar(a,b)+bar('?',b*k,false),type:'num',ans:a*k,
+  hint:`How do you get from ${b} to ${b*k}? Do the same thing to the top number.`,
+  sol:[`${b} × ${k} = ${b*k}, so we multiplied the bottom by ${k}.`,`Do the same to the top: ${a} × ${k} = ${a*k}.`,`${fr(a,b)} = ${fr(a*k,b*k)}`],solVis:bar(a,b)+bar(a*k,b*k)};
+ return{q:`Write ${fr(a*k,b*k)} in simplest form.`,vis:bar(a*k,b*k),type:'frac',exact:true,ans:[a,b],
+  hint:`Find a number that goes into both ${a*k} and ${b*k}. Divide the top and bottom by it.`,
+  sol:[`${k*gcd(a,b)} goes into both ${a*k} and ${b*k}.`,`${a*k} ÷ ${k} = ${a} and ${b*k} ÷ ${k} = ${b}.`,`Simplest form: ${fr(a,b)}`],solVis:bar(a*k,b*k)+bar(a,b)}},
+f3(){let a,b,c,d;
+ if(Math.random()<.15){b=R(2,5);a=R(1,b-1);[a,b]=simp(a,b);const k=R(2,3);c=a*k;d=b*k}
+ else do{b=R(2,10);a=R(1,b-1);d=R(2,10);c=R(1,d-1)}while(a*d===b*c);
+ const L=lcm(b,d),A=a*L/b,C=c*L/d,ans=A>C?0:A<C?1:2;
+ return{q:'Which fraction is bigger?',vis:'',type:'choice',choices:[fr(a,b),fr(c,d),'Equal'],ans,
+  hint:b===d?'The bottoms match, so just compare the tops.':a===c?'The tops match. A bigger bottom number means smaller pieces!':`Give them the same bottom number. ${L} works for both.`,
+  sol:[`Use a common bottom: ${L}.`,`${fr(a,b)} = ${fr(A,L)} and ${fr(c,d)} = ${fr(C,L)}.`,ans===2?`${A} and ${C} are the same, so they are equal!`:`${Math.max(A,C)} is more than ${Math.min(A,C)}, so ${ans===0?fr(a,b):fr(c,d)} is bigger.`],solVis:bar(a,b)+bar(c,d)}},
+f4(){const plus=Math.random()<.55;
+ if(Math.random()<.45){const d=R(3,12);let a=R(1,d-1),b=R(1,d-1);if(!plus&&a<b)[a,b]=[b,a];const op=(!plus&&a===b)?'+':(plus?'+':'−');const res=op==='+'?a+b:a-b;
+  return{q:`${fr(a,d)} ${op} ${fr(b,d)} = ?`,vis:'',type:'frac',ans:[res,d],hint:`The bottoms are the same! Keep the bottom and just ${op==='+'?'add':'subtract'} the tops.`,
+   sol:[`Both bottoms are ${d}, so the bottom stays ${d}.`,`Tops: ${a} ${op} ${b} = ${res}.`,`Answer: ${fr(res,d)}`,...simpLine(res,d)]}}
+ let d1,d2;do{d1=pick([2,3,4,5,6,8,10]);d2=pick([2,3,4,5,6,8,10])}while(d1===d2);
+ let a=R(1,d1-1),c=R(1,d2-1);const L=lcm(d1,d2);let A=a*L/d1,C=c*L/d2;
+ if(!plus&&A<C){[a,c]=[c,a];[d1,d2]=[d2,d1];[A,C]=[C,A]}
+ const op=(!plus&&A===C)?'+':(plus?'+':'−'),res=op==='+'?A+C:A-C;
+ return{q:`${fr(a,d1)} ${op} ${fr(c,d2)} = ?`,vis:'',type:'frac',ans:[res,L],hint:`The bottoms are different. Change both fractions so they have the same bottom. Try ${L}.`,
+  sol:[`${L} is a number both ${d1} and ${d2} go into.`,`${fr(a,d1)} = ${fr(A,L)} and ${fr(c,d2)} = ${fr(C,L)}.`,`${fr(A,L)} ${op} ${fr(C,L)} = ${fr(res,L)}`,...simpLine(res,L)]}},
+f5(){if(Math.random()<.25){const n=R(2,6),b=R(2,8),a=R(1,b-1);
+  return{q:`${n} × ${fr(a,b)} = ?`,vis:'',type:'frac',ans:[n*a,b],hint:`Write ${n} as a fraction: ${fr(n,1)}. Then multiply top × top and bottom × bottom.`,
+   sol:[`${n} = ${fr(n,1)}`,`Tops: ${n} × ${a} = ${n*a}. Bottoms: 1 × ${b} = ${b}.`,`Answer: ${fr(n*a,b)}`,...simpLine(n*a,b)]}}
+ const b=R(2,6),d=R(2,6),a=R(1,b-1),c=R(1,d);const cc=c===d?1:c;
+ return{q:`${fr(a,b)} × ${fr(cc,d)} = ?`,vis:'',type:'frac',ans:[a*cc,b*d],hint:'Multiply straight across: top × top, bottom × bottom.',
+  sol:[`Tops: ${a} × ${cc} = ${a*cc}.`,`Bottoms: ${b} × ${d} = ${b*d}.`,`Answer: ${fr(a*cc,b*d)}`,...simpLine(a*cc,b*d)]}},
+f6(){if(Math.random()<.25){const n=R(2,5),d=R(2,6);
+  return{q:`How many ${fr(1,d)}s fit in ${n}? &nbsp; ${n} ÷ ${fr(1,d)} = ?`,vis:'',type:'num',ans:n*d,hint:`Keep, change, flip: ${n} × ${fr(d,1)}.`,
+   sol:[`Keep ${n}. Change ÷ to ×. Flip ${fr(1,d)} to ${fr(d,1)}.`,`${n} × ${d} = ${n*d}.`,`So ${n*d} pieces of size ${fr(1,d)} fit in ${n}.`]}}
+ const b=R(2,6),d=R(2,6),a=R(1,b-1),c=R(1,d-1);
+ return{q:`${fr(a,b)} ÷ ${fr(c,d)} = ?`,vis:'',type:'frac',ans:[a*d,b*c],hint:`Keep the first fraction, change ÷ to ×, and flip the second fraction upside down.`,
+  sol:[`Keep ${fr(a,b)}. Change ÷ to ×. Flip ${fr(c,d)} to ${fr(d,c)}.`,`${fr(a,b)} × ${fr(d,c)}: tops ${a} × ${d} = ${a*d}, bottoms ${b} × ${c} = ${b*c}.`,`Answer: ${fr(a*d,b*c)}`,...simpLine(a*d,b*c)]}},
+g1(){const l=R(3,12),w=R(2,8),area=Math.random()<.5;
+ return area?{q:`The duck pen is ${l} ft long and ${w} ft wide. What is its area?`,vis:rectV(l,w,'ft'),type:'num',unit:'sq ft',ans:l*w,hint:'Area is how many squares fit inside. Multiply length × width.',
+  sol:[`Area = length × width`,`${l} × ${w} = ${l*w}`,`The pen covers ${l*w} square feet.`]}
+ :{q:`How many feet of fence go all the way around this duck pen? (perimeter)`,vis:rectV(l,w,'ft'),type:'num',unit:'ft',ans:2*(l+w),hint:'Walk all the way around and add every side. A rectangle has two long sides and two short sides.',
+  sol:[`Sides: ${l} + ${w} + ${l} + ${w}`,`= ${2*(l+w)}`,`That's ${2*(l+w)} feet of fence.`]}},
+g2(){const par=Math.random()<.35,h=R(2,10);let b=R(3,14);if(!par&&(b*h)%2)b++;
+ return par?{q:'What is the area of this parallelogram?',vis:triV(b,h,true),type:'num',unit:'sq cm',ans:b*h,hint:'A parallelogram is a pushed-over rectangle. Area = base × height (the straight up-and-down height, not the slanted side).',
+  sol:[`Area = base × height`,`${b} × ${h} = ${b*h}`,`${b*h} square cm`]}
+ :{q:'What is the area of this triangle?',vis:triV(b,h,false),type:'num',unit:'sq cm',ans:b*h/2,hint:'A triangle is half of a rectangle. Multiply base × height, then cut it in half.',
+  sol:[`Base × height = ${b} × ${h} = ${b*h}`,`Half of that: ${b*h} ÷ 2 = ${b*h/2}`,`${b*h/2} square cm`]}},
+g3(){if(Math.random()<.6){const kind=R(0,3),deg=[R(2,8)*10,90,R(10,17)*10,180][kind],show=Math.random()<.5;
+  return{q:'What kind of angle is this?',vis:angV(deg,show),type:'choice',choices:['Acute','Right','Obtuse','Straight'],ans:kind,
+   hint:'Compare it to the corner of a piece of paper (a right angle, 90°). Smaller is acute, bigger is obtuse, a flat line is straight.',
+   sol:[`This angle is ${deg}°.`,['Less than 90° means acute (sharp like a duck beak).','Exactly 90° means a right angle, like the corner of paper.','Between 90° and 180° means obtuse (wide open).','Exactly 180° is a straight line.'][kind]],solVis:angV(deg,true)}}
+ const right=Math.random()<.45,x=right?R(2,7)*10+pick([0,5]):R(3,15)*10,tot=right?90:180;
+ return{q:right?'These two angles make a right angle. What is the missing angle?':'These two angles sit on a straight line. What is the missing angle?',vis:lineV(x,right),type:'num',unit:'°',ans:tot-x,
+  hint:right?'The two angles together make 90°. What plus '+x+' makes 90?':'Angles on a straight line add up to 180°. What plus '+x+' makes 180?',
+  sol:[`Together they make ${tot}°.`,`${tot} − ${x} = ${tot-x}`,`The missing angle is ${tot-x}°.`]}},
+g4(){const l=R(2,8),w=R(2,6),h=R(2,7);
+ return{q:'How many 1-cm cubes fill this duck food box? (volume)',vis:boxV(l,w,h),type:'num',unit:'cubic cm',ans:l*w*h,hint:'Volume = length × width × height. Multiply two first, then multiply by the third.',
+  sol:[`${l} × ${w} = ${l*w} cubes on the bottom layer.`,`${h} layers tall: ${l*w} × ${h} = ${l*w*h}.`,`${l*w*h} cubic cm`]}}
+};
+
+/* ---------- lessons ---------- */
+const LESSONS=[
+{id:'f1',g:'f',t:'What is a fraction?',s:'Parts of a whole',ic:pie(4,3),learn:[
+ {h:'A fraction is a fair share',p:`The <b>bottom number</b> tells how many equal pieces the whole is cut into. The <b>top number</b> tells how many pieces you have. Here, 3 of 4 pieces are yellow: ${fr(3,4)}.`,v:pie(4,3)},
+ {h:'Pieces must be equal',p:'Fractions only work when every piece is the same size, like sharing bread with the ducks fairly so nobody gets a bigger chunk.',v:bar(2,5)},
+ {h:'Bigger bottom, smaller pieces',p:`Cutting into 8 pieces makes smaller pieces than cutting into 3. So ${fr(1,8)} is smaller than ${fr(1,3)}, even though 8 is bigger than 3.`,v:bar(1,3)+bar(1,8)}]},
+{id:'f2',g:'f',t:'Equal fractions',s:'Same amount, new name',ic:bar(2,4,false),learn:[
+ {h:'Same amount, different names',p:`${fr(1,2)}, ${fr(2,4)} and ${fr(4,8)} all cover exactly the same part of the bar. They are equivalent fractions.`,v:bar(1,2)+bar(2,4)+bar(4,8)},
+ {h:'The golden duck rule',p:`Whatever you do to the bottom, do to the top. Multiply both by 4: ${fr(2,3)} = ${fr(8,12)}.`,v:bar(2,3)+bar(8,12)},
+ {h:'Simplest form',p:`To simplify, divide the top and bottom by the same number. ${fr(6,8)}: both divide by 2, so it becomes ${fr(3,4)}. Stop when no number (except 1) goes into both.`,v:bar(6,8)+bar(3,4)}]},
+{id:'f3',g:'f',t:'Comparing fractions',s:'Which duck got more bread?',ic:bar(3,4,false),learn:[
+ {h:'Same bottom? Compare the tops',p:`${fr(5,8)} vs ${fr(3,8)}: the pieces are the same size, so 5 pieces beat 3 pieces.`,v:bar(5,8)+bar(3,8)},
+ {h:'Same top? Smaller bottom wins',p:`${fr(1,3)} vs ${fr(1,6)}: thirds are bigger pieces than sixths, so ${fr(1,3)} is bigger.`,v:bar(1,3)+bar(1,6)},
+ {h:'Different everything? Make the bottoms match',p:`${fr(2,3)} vs ${fr(3,4)}: change both to twelfths. ${fr(8,12)} vs ${fr(9,12)}, so ${fr(3,4)} is bigger.`,v:bar(8,12)+bar(9,12)}]},
+{id:'f4',g:'f',t:'Adding & subtracting',s:'Line up the bottoms first',ic:bar(5,7,false),learn:[
+ {h:'Same bottom? Add the tops',p:`2 sevenths + 3 sevenths = 5 sevenths. ${fr(2,7)} + ${fr(3,7)} = ${fr(5,7)}. The bottom stays the same because the piece size doesn't change.`,v:bar(2,7)+bar(5,7)},
+ {h:"Never add the bottoms!",p:`${fr(1,2)} + ${fr(1,2)} is a whole (1), not ${fr(2,4)}. Two halves of a sandwich make a whole sandwich.`,v:bar(1,2)+bar(2,2)},
+ {h:'Different bottoms? Make them match',p:`${fr(1,2)} + ${fr(1,3)}: both 2 and 3 go into 6. ${fr(3,6)} + ${fr(2,6)} = ${fr(5,6)}.`,v:bar(3,6)+bar(2,6)+bar(5,6)}]},
+{id:'f5',g:'f',t:'Multiplying fractions',s:'Straight across',ic:pie(8,1),learn:[
+ {h:'Top × top, bottom × bottom',p:`Multiplying is the easy one! ${fr(2,3)} × ${fr(4,5)} = ${fr('2×4','3×5')} = ${fr(8,15)}. No matching bottoms needed.`,v:''},
+ {h:'"Of" means times',p:`Half of a quarter of the pond: ${fr(1,2)} × ${fr(1,4)} = ${fr(1,8)}. Taking part of a part makes it smaller.`,v:bar(1,4)+bar(1,8)},
+ {h:'Whole numbers',p:`Turn a whole number into a fraction by putting it over 1. 3 × ${fr(2,5)} = ${fr(3,1)} × ${fr(2,5)} = ${fr(6,5)}.`,v:''}]},
+{id:'f6',g:'f',t:'Dividing fractions',s:'Keep, change, flip',ic:pie(2,1),learn:[
+ {h:'Keep, change, flip',p:'<b>Keep</b> the first fraction. <b>Change</b> ÷ into ×. <b>Flip</b> the second fraction upside down. Then multiply straight across.',v:''},
+ {h:'Watch it work',p:`${fr(3,4)} ÷ ${fr(1,2)} → ${fr(3,4)} × ${fr(2,1)} = ${fr(6,4)} = 1${fr(1,2)}.`,v:''},
+ {h:'What it means',p:`${fr(3,4)} ÷ ${fr(1,2)} asks "how many halves fit in three quarters?" One whole half fits, plus half of another: 1${fr(1,2)}.`,v:bar(3,4)+bar(2,4)}]},
+{id:'g1',g:'g',t:'Perimeter & area',s:'Fence it, then fill it',ic:rectV(4,3,''),learn:[
+ {h:'Perimeter goes around',p:'Perimeter is the distance all the way around a shape, like the fence around a duck pen. Add up every side.',v:rectV(5,3,'ft')},
+ {h:'Area fills the inside',p:'Area is how many squares cover the inside. For a rectangle, multiply length × width. 5 × 3 = 15 square feet. Count the squares to check!',v:rectV(5,3,'ft')},
+ {h:'Units tell the story',p:'Perimeter is a length (ft, cm). Area is squares (square ft, square cm). If you forget which is which: fence = around, grass = inside.',v:''}]},
+{id:'g2',g:'g',t:'Triangles & parallelograms',s:'Area with a slant',ic:triV(6,4,false),learn:[
+ {h:'Parallelogram = pushed rectangle',p:'Slice the triangle off one end and slide it to the other side. It becomes a rectangle! So area = base × height.',v:triV(8,4,true)},
+ {h:'Triangle = half a rectangle',p:'Two copies of a triangle make a parallelogram. So a triangle\'s area is ½ × base × height.',v:triV(8,4,false)},
+ {h:'Height goes straight up',p:'The height is the dashed line that makes a square corner with the base, not the slanted side. Look for the little square mark.',v:''}]},
+{id:'g3',g:'g',t:'Angles',s:'Acute, right, obtuse',ic:angV(50,false),learn:[
+ {h:'Right angle: 90°',p:'A right angle is a perfect square corner, like the corner of your paper. It gets a little square mark.',v:angV(90,true)},
+ {h:'Acute and obtuse',p:'<b>Acute</b> is less than 90°, sharp like a duck beak. <b>Obtuse</b> is between 90° and 180°, wide open like a duck stretching its wings.',v:angV(40,true)+angV(130,true)},
+ {h:'Angles that add up',p:'Angles on a straight line add up to 180°. Angles that make a right angle add up to 90°. So if one is 130°, the other is 180 − 130 = 50°.',v:lineV(130,false)}]},
+{id:'g4',g:'g',t:'Volume of boxes',s:'Fill it with cubes',ic:boxV('','',''),learn:[
+ {h:'Volume fills the box',p:'Volume is how many little cubes fit inside. Think of filling a box of duck food with sugar cubes.',v:boxV(4,3,2)},
+ {h:'Length × width × height',p:'Count the cubes on the bottom layer (length × width), then multiply by how many layers tall. 4 × 3 = 12 per layer, × 2 layers = 24 cubes.',v:''},
+ {h:'Cubic units',p:'Volume is measured in cubic units, like cubic cm. Area is flat squares, volume is stacked cubes.',v:''}]}
+];
+const byId=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const YAY=['Quack-tastic!','You nailed it, Juliette!','Duck-tastic work!','Look at you go!','Smooth paddling!','That\'s it!','Feather-perfect!','You\'re getting it!'];
+const OOPS=['Almost! Ducks paddle hard under the water too. Try once more.','Not quite, but you\'re close. Here\'s a hint:','Good try! Let\'s look at it another way:'];
+
+/* ---------- learn & play ---------- */
+const app=$('#app');let cur=null;
+const starRow=n=>'★'.repeat(n)+`<i>${'★'.repeat(5-n)}</i>`;
+function home(){cur=null;
+ const n=Math.min(save.ducks,40),ducks=n?Array.from({length:n},()=>DUCK()).join(''):'<span class="egg">Finish a lesson to hatch your first duckling!</span>';
+ const card=l=>`<button class="card" data-l="${l.id}">${l.ic}<span><h3>${l.t}</h3><p>${l.s}</p><span class="stars" aria-label="Best ${save.stars[l.id]||0} of 5 stars">${starRow(save.stars[l.id]||0)}</span></span></button>`;
+ app.innerHTML=`<section class="pondbox"><div><h2>Juliette's duckling pond</h2><p>${save.ducks?`${save.ducks} duckling${save.ducks>1?'s':''} hatched so far. Keep going!`:'Pick any lesson to start. There\'s no rush and no wrong place to begin.'}</p></div><div class="water">${ducks}</div></section>
+ <h2 class="grp">Fraction pond</h2><div class="cards">${LESSONS.filter(l=>l.g==='f').map(card).join('')}</div>
+ <h2 class="grp">Shape pond</h2><div class="cards">${LESSONS.filter(l=>l.g==='g').map(card).join('')}</div>
+ <div class="reset" id="reset"><button class="back" id="rs">Start fresh (clear stars and ducklings)</button></div>`;
+ app.querySelectorAll('.card').forEach(b=>b.onclick=()=>openLesson(b.dataset.l));
+ $('#rs').onclick=()=>{const r=$('#reset');r.innerHTML='<span>Clear all stars and ducklings on this device?</span><button class="ghost" id="rsno">Keep them</button><button class="big" id="rsyes">Yes, start fresh</button>';
+  $('#rsno').onclick=home;$('#rsyes').onclick=()=>{save={stars:{},ducks:0};store();home();scrollTo({top:0,behavior:'smooth'})}};}
+function openLesson(id){cur={L:byId[id],k:0};renderLearn();scrollTo({top:0,behavior:'smooth'})}
+function renderLearn(){const{L,k}=cur,c=L.learn[k],last=k===L.learn.length-1;
+ app.innerHTML=`<div class="lhead"><button class="back" id="bk">← All lessons</button><div class="dots">${L.learn.map((_,i)=>`<span class="${i<k?'done':i===k?'now':''}"></span>`).join('')}</div></div>
+ <article class="qcard"><p class="kicker">${L.t} · Learn ${k+1} of ${L.learn.length}</p><h2 class="q">${c.h}</h2><p class="learnp">${c.p}</p><div class="vis">${c.v}</div>
+ <div class="lnav"><button class="ghost" id="prev" ${k?'':'style="visibility:hidden"'}>← Back</button>${last?'':'<button class="ghost" id="skip">Skip to practice</button>'}<button class="big" id="next">${last?'Start practice!':'Next →'}</button></div></article>`;
+ $('#bk').onclick=home;$('#prev').onclick=()=>{cur.k--;renderLearn()};
+ $('#next').onclick=()=>{if(last)startPractice();else{cur.k++;renderLearn()}};
+ const s=$('#skip');if(s)s.onclick=startPractice;}
+function startPractice(){cur.qs=Array.from({length:5},()=>gens[cur.L.id]());cur.i=0;cur.stars=0;renderQ()}
+function renderQ(){const q=cur.qs[cur.i];cur.tries=0;cur.over=false;
+ let ans='';
+ if(q.type==='num')ans=`<input id="a1" inputmode="decimal" autocomplete="off" aria-label="Your answer">${q.unit?`<span class="unit">${q.unit}</span>`:''}`;
+ if(q.type==='frac')ans=`<div class="fin"><input id="an" inputmode="numeric" autocomplete="off" aria-label="Top number"><i></i><input id="ad" inputmode="numeric" autocomplete="off" aria-label="Bottom number"></div>`;
+ if(q.type==='choice')ans=`<div class="choices">${q.choices.map((c,i)=>`<button class="ch" data-i="${i}">${c}</button>`).join('')}</div>`;
+ app.innerHTML=`<div class="lhead"><button class="back" id="bk">← All lessons</button><div class="dots">${cur.qs.map((_,i)=>`<span class="${i<cur.i?'done':i===cur.i?'now':''}"></span>`).join('')}</div></div>
+ <article class="qcard"><p class="kicker">${cur.L.t} · Question ${cur.i+1} of 5</p><h2 class="q">${q.q}</h2><div class="vis" id="vis">${q.vis}</div>
+ <div class="answer">${ans}</div>${q.type==='frac'&&!q.exact?'<p class="note">Top number on top, bottom number below. Fractions bigger than 1, like 7/4, are fine.</p>':''}${q.type==='shade'?'<p class="note">Tap a piece again to un-shade it.</p>':''}
+ <div class="actions" id="acts">${q.type==='choice'?'':'<button class="big" id="check">Check</button>'}<button class="ghost" id="showme">Show me how</button></div><div id="fb" aria-live="polite"></div></article>`;
+ $('#bk').onclick=home;
+ const ck=$('#check');if(ck)ck.onclick=check;
+ $('#showme').onclick=()=>{cur.tries=2;reveal()};
+ app.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){if(inp.id==='an')$('#ad').focus();else check()}}));
+ if(q.type==='shade')$('#vis').onclick=e=>{const p=e.target.closest('.pie.click .sl');if(p&&!cur.over)p.classList.toggle('on')};
+ if(q.type==='choice')app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(cur.over)return;const i=+b.dataset.i;if(i===q.ans){b.classList.add('right');result(true)}else{b.classList.add('wrong');b.disabled=true;result(false)}});
+ const first=app.querySelector('.answer input');if(first&&matchMedia('(hover:hover)').matches)first.focus();}
+function fbBox(kind,html){$('#fb').innerHTML=`<div class="fb ${kind}">${DUCK(kind==='good'?'hop':'')}<div>${html}</div></div>`}
+function check(){if(cur.over)return;const q=cur.qs[cur.i];let ok=null,extra='';
+ if(q.type==='num'){const v=parseFloat(($('#a1').value||'').replace(',','.'));if(!isNaN(v))ok=Math.abs(v-q.ans)<1e-9}
+ if(q.type==='frac'){const n=parseInt($('#an').value,10),d=parseInt($('#ad').value,10);
+  if(!isNaN(n)&&!isNaN(d)&&d!==0){const eq=n*q.ans[1]===d*q.ans[0];
+   if(q.exact&&eq&&!(n===q.ans[0]&&d===q.ans[1])){fbBox('miss',`<b>So close!</b><p>That's equal, but it can be simplified even more. Is there a number that goes into both ${n} and ${d}?</p>`);return}
+   ok=eq;if(eq&&gcd(n,d)>1)extra=`<p>Bonus tip: ${fr(n,d)} simplifies to ${frS(n,d)}.</p>`}}
+ if(q.type==='shade'){const c=document.querySelectorAll('#vis .sl.on').length;if(c===0)ok=null;else ok=c===q.ans[0]}
+ if(ok===null){fbBox('miss',`<b>Your turn!</b><p>${q.type==='shade'?'Tap some pieces to shade them first.':'Type your answer in the box first.'}</p>`);return}
+ result(ok,extra)}
+function result(ok,extra=''){const q=cur.qs[cur.i];
+ if(ok){if(cur.tries===0)cur.stars++;cur.over=true;fbBox('good',`<b>${pick(YAY)}</b>${cur.tries?'<p>You stuck with it. That\'s how math brains grow.</p>':''}${extra}`);nextBtn();lock();return}
+ cur.tries++;
+ if(cur.tries===1)fbBox('miss',`<b>${pick(OOPS)}</b><p>${q.hint}</p>`);else reveal()}
+function reveal(){const q=cur.qs[cur.i];cur.over=true;lock();
+ if(q.type==='choice')app.querySelectorAll('.ch')[q.ans].classList.add('right');
+ fbBox('miss',`<b>Let's walk through it together</b><ol>${q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>${q.solVis?`<div class="vis">${q.solVis}</div>`:''}<p>Now you've seen how. You'll get the next one!</p>`);nextBtn()}
+function lock(){app.querySelectorAll('.answer input,.ch').forEach(e=>e.disabled=true);const p=document.querySelector('.pie.click');if(p)p.classList.remove('click')}
+function nextBtn(){$('#acts').innerHTML=`<button class="big" id="nx">${cur.i<4?'Next question →':'Finish!'}</button>`;$('#nx').onclick=()=>{cur.i++;if(cur.i<5)renderQ();else finish()};$('#nx').focus()}
+function finish(){const s=cur.stars,id=cur.L.id;save.ducks++;save.stars[id]=Math.max(save.stars[id]||0,s);store();
+ const msg=s===5?'A perfect paddle! Every one on the first try.':s>=3?'Great work. You really understand this!':'You finished, and that\'s what counts. Every try makes it easier.';
+ app.innerHTML=`<article class="qcard done-card"><svg class="mascot" viewBox="0 0 120 100" aria-hidden="true"><use href="#duck"/></svg><h2 class="q">You hatched a duckling!</h2><p class="learnp">${msg}</p><p class="stars" style="font-size:30px">${starRow(s)}</p><p class="note">${s} of 5 on the first try · ${save.ducks} duckling${save.ducks>1?'s':''} in your pond</p>
+ <div class="actions"><button class="ghost" id="again">Practice again</button><button class="big" id="pond">Back to the pond</button></div></article>`;
+ $('#again').onclick=startPractice;$('#pond').onclick=()=>{home();scrollTo({top:0,behavior:'smooth'})}}
+
+/* ---------- tabs ---------- */
+function showTab(t){const h=t==='helper';$('#t-pond').setAttribute('aria-selected',!h);$('#t-helper').setAttribute('aria-selected',h);
+ app.hidden=h;$('#helper').hidden=!h;if(!h&&!cur)home();
+ try{history.replaceState(null,'',h?'#helper':'#pond')}catch(e){}}
+$('#t-pond').onclick=()=>showTab('pond');$('#t-helper').onclick=()=>showTab('helper');
+
+/* ---------- homework helper ---------- */
+let hImg=null,hData=null,hP=null,hStep=0;
+const hout=$('#hout');
+async function getSample(){try{if(!window.claude||!window.claude.use)return null;return await window.claude.use('sample')}catch(e){return null}}
+async function shrink(file){const url=URL.createObjectURL(file);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}finally{URL.revokeObjectURL(url)}}
+async function onFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;hout.textContent='';
+ try{hImg=await shrink(f);const pv=$('#preview');if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(hImg);pv.style.display='block'}
+ catch(err){hImg=null;showErr("That picture didn't open. Try taking the photo again, or choose a different one.")}
+ e.target.value=''}
+$('#cam').onchange=onFile;$('#pick').onchange=onFile;
+document.querySelectorAll('.upl label').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#'+l.htmlFor).click()}});
+function showErr(t){hout.textContent='';const d=el('div','err');d.textContent=t;hout.append(d)}
+const PROMPT=t=>`You are a patient, upbeat math tutor for Juliette, a 6th grader. Math is her hardest subject (especially fractions and geometry) and she is building confidence. She loves ducks.
+${hImg?'The attached photo is her homework.':''}${t?`\nShe also typed: """${t}"""`:''}
+
+Read the math problem(s). Work each one out carefully and double-check your arithmetic before writing anything. Then return ONLY a JSON object, no other text:
+{"readable": true or false,
+ "message": "if unreadable or not math, one friendly sentence on what to do (e.g. retake the photo closer and in good light)",
+ "problems": [{
+   "label": "short name like 'Problem 4'",
+   "question": "the problem written out",
+   "topic": "short topic, like 'Adding fractions'",
+   "bigIdea": "one friendly sentence on the idea behind this problem",
+   "steps": [{"explain": "what to do in this step and why, 1-3 short sentences",
+              "ask": "a small question Juliette answers to do this step herself, or empty string",
+              "answer": "exactly what she should type for the ask: ONE number, fraction like 3/4, mixed number like 1 1/2, or one word. If the ask is a fill-in-the-blank like 1/2 = ?/4, the answer is only the missing number (2). Empty if no ask",
+              "hint": "a nudge that does not give the answer"}],
+   "finalAnswer": "the final answer with units if any",
+   "check": "one sentence on how she can check it"}]}
+Rules: at most 6 problems (if she named a specific problem, only that one). 2 to 6 steps each, each one small move. Most steps should have an ask. Use simple 6th-grade words and short sentences. Plain text only: no LaTeX, no markdown; write fractions like 3/4 and use × and ÷. A light duck reference now and then is welcome, not every step. Never skip arithmetic.`;
+/* AI bridge: inside Claude uses the page's Claude access; on the public site uses the family Cloudflare Worker */
+const WORKER_URL='https://duck-helper.jibboo23.workers.dev/';
+const inClaude=()=>!!(window.claude&&window.claude.use);
+const getCode=()=>{try{return localStorage.getItem('jdm-code')||''}catch(e){return''}};
+const setCode=v=>{try{v?localStorage.setItem('jdm-code',v):localStorage.removeItem('jdm-code')}catch(e){}};
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+function askCode(wrong){return new Promise(res=>{hout.textContent='';const box=el('div','hcard');
+ box.append(el('h3','',wrong?"That family code didn't work. Try again?":'Enter the family code'),el('p','small','Ask Dad for the code. You only need to type it once on this device.'));
+ const row=el('div','row'),inp=el('input'),go=el('button','big','Save');inp.setAttribute('aria-label','Family code');inp.autocomplete='off';row.append(inp,go);box.append(row);hout.append(box);
+ const done=()=>{const v=inp.value.trim();if(!v)return;setCode(v);hout.textContent='';res(v)};go.onclick=done;inp.onkeydown=e=>{if(e.key==='Enter')done()};inp.focus()})}
+async function askAI(prompt,{image,maxTokens=3000,onText,tier='complex',onWait}={}){
+ if(inClaude()){const sample=await getSample();if(!sample)throw{code:'no_helper'};
+  const opts={modelTier:tier,cache:false};if(onText)opts.onText=onText;
+  if(image){let ok=false;try{const lim=await sample.limits();ok=!!(lim&&lim.images)}catch(e){}if(!ok)throw{code:'no_images'};opts.images=[image]}
+  const r=await sample(prompt,opts);return r.text||''}
+ if(!WORKER_URL||WORKER_URL.startsWith('__'))throw{code:'no_helper'};
+ const image64=image?await b64(image):'';
+ for(let attempt=0;attempt<3;attempt++){let code=getCode();if(!code){code=await askCode(attempt>0);if(onWait)onWait()}
+  const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,prompt,image:image64,maxTokens})});
+  if(r.status===401){setCode('');continue}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw{code:d.error||'upstream',status:d.status||r.status};
+  const t=String(d.text||'');if(onText)onText({text:t});return t}
+ throw{code:'bad_code'}}
+function errText(e){const c=e&&e.code;
+ if(c==='rate_limited')return'The duck needs a little rest. Try again in a minute.';
+ if(c==='no_helper')return'The homework helper isn\'t set up on this page yet. The lessons in "Learn & play" still work.';
+ if(c==='no_images')return"Photo reading isn't available here. Type the problem in the box instead and the duck will help.";
+ if(c==='not_granted')return"The homework helper isn't turned on for this page. Ask a grown-up to allow it.";
+ if(c==='bad_code')return"That family code didn't work. Ask Dad for the code and try again.";
+ return'Something went wrong reading that. Try again, or type the problem in the box.'+(e&&e.status?` (helper error ${e.status})`:'')}
+async function solve(){const t=$('#htext').value.trim();
+ if(!hImg&&!t){showErr('First take a photo of your homework, or type the problem in the box.');return}
+ const btn=$('#solve');btn.disabled=true;hout.textContent='';
+ const th=el('div','thinking');th.innerHTML=DUCK();th.append(el('span','',hImg?'The duck is reading your homework…':'The duck is thinking…'));
+ const showTh=()=>{if(!th.isConnected)hout.append(th)};
+ try{if(!inClaude()&&!getCode())await askCode(false);showTh();
+  const s=await askAI(PROMPT(t),{image:hImg,maxTokens:4000,onWait:showTh});
+  let data=null;try{data=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}catch(e){}
+  th.remove();
+  if(!data||data.readable===false||!Array.isArray(data.problems)||!data.problems.length){showErr((data&&data.message)||"The duck couldn't read that. Try a closer photo in good light, with just the problem showing.");return}
+  hData=data.problems.filter(p=>p&&Array.isArray(p.steps)&&p.steps.length);
+  if(!hData.length){showErr("The duck couldn't find a problem in that. Try again with a clearer photo.");return}
+  if(hData.length===1)startProblem(0);else chooser();
+ }catch(e){th.remove();showErr(errText(e))}
+ finally{btn.disabled=false;th.remove()}}
+$('#solve').onclick=solve;
+function chooser(){hout.textContent='';const box=el('div','hcard');box.append(el('h3','','I found these problems. Which one first?'));
+ const list=el('div','plist');hData.forEach((p,i)=>{const b=el('button');b.append(el('b','',String(p.label||'Problem '+(i+1))),el('span','',String(p.question||'')));b.onclick=()=>startProblem(i);list.append(b)});
+ box.append(list);hout.append(box)}
+function toNum(s){s=String(s).toLowerCase().replace(/[^0-9.\/\-\s]/g,' ').trim().replace(/\s+/g,' ').replace(/\s*\/\s*/g,'/');
+ let m=s.match(/^(-?)(\d+) (\d+)\/(\d+)$/);if(m&&+m[4])return(m[1]?-1:1)*(+m[2]+m[3]/m[4]);
+ m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);if(m&&+m[2])return m[1]/m[2];
+ if(/^-?\d*\.?\d+$/.test(s))return+s;return null}
+function same(a,b){const x=toNum(a),y=toNum(b);if(x!==null&&y!==null)return Math.abs(x-y)<1e-6;const n=v=>String(v).toLowerCase().replace(/[^a-z0-9\/.]/g,'');return n(a)!==''&&n(a)===n(b)}
+function startProblem(i){hP=hData[i];hStep=0;renderStep();hout.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderStep(){hout.textContent='';const p=hP,steps=p.steps;
+ const head=el('div','hcard');head.append(el('p','topic',String(p.topic||'Let\'s solve it')),el('h3','hq',String(p.question||'')));if(p.bigIdea)head.append(el('p','idea',String(p.bigIdea)));
+ if(hStep>0){const ol=el('ol','past');steps.slice(0,hStep).forEach(s=>{const li=el('li','',String(s.explain||''));if(s.ask&&s.answer){li.append(' → '+String(s.answer))}ol.append(li)});head.append(ol)}
+ hout.append(head);
+ if(hStep>=steps.length){const fin=el('div','hcard step');fin.innerHTML=`<div class="fb good" style="margin:0">${DUCK('hop')}<div></div></div>`;const f=fin.querySelector('.fb>div');
+  f.append(el('b','','You solved it!'),el('p','','Answer: '+String(p.finalAnswer||'')));if(p.check)f.append(el('p','','Check it: '+String(p.check)));
+  const row=el('div','row');if(hData.length>1){const b=el('button','ghost','Another problem from this photo');b.onclick=chooser;row.append(b)}
+  const nb=el('button','big','New homework problem');nb.onclick=()=>{hout.textContent='';hImg=null;$('#preview').style.display='none';$('#htext').value='';scrollTo({top:0,behavior:'smooth'})};row.append(nb);fin.append(row);hout.append(fin);return}
+ const s=steps[hStep],card=el('div','hcard step');let tries=0,done=!s.ask||!s.answer;
+ card.append(el('h3','',`Step ${hStep+1} of ${steps.length}`),el('p','',String(s.explain||'')));
+ const fb=el('div');const acts=el('div','row');
+ const next=()=>{acts.textContent='';const b=el('button','big',hStep<steps.length-1?'Next step →':'See the answer');b.onclick=()=>{hStep++;renderStep()};acts.append(b);b.focus()};
+ if(!done){card.append(el('p','ask',String(s.ask)));const row=el('div','row');const inp=el('input');inp.setAttribute('aria-label','Your answer');inp.autocomplete='off';
+  const ck=el('button','big','Check'),sm=el('button','ghost','Show me');row.append(inp,ck,sm);card.append(row);
+  const box=(k,title,txt)=>{fb.innerHTML=`<div class="fb ${k}">${DUCK(k==='good'?'hop':'')}<div></div></div>`;const d=fb.querySelector('.fb>div');d.append(el('b','',title));if(txt)d.append(el('p','',txt))};
+  const showAns=()=>{inp.disabled=ck.disabled=sm.disabled=true;box('miss','Here\'s how it goes','The answer for this step is '+String(s.answer)+'. You\'ve got this, keep going!');next()};
+  const go=()=>{const v=inp.value.trim();if(!v){box('miss','Your turn!','Type your answer first.');return}
+   if(same(v,s.answer)){inp.disabled=ck.disabled=sm.disabled=true;box('good',pick(YAY),'');next();return}
+   tries++;if(tries===1)box('miss','Almost! Here\'s a hint',String(s.hint||'Look back at the step above and try again.'));else showAns()};
+  ck.onclick=go;sm.onclick=showAns;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+ }
+ card.append(fb);
+ const alt=el('div');const lost=el('button','ghost','I don\'t get this step');lost.style.marginTop='12px';lost.onclick=()=>explainAgain(s,alt,lost);
+ card.append(acts,lost,alt);hout.append(card);if(done)next();}
+async function explainAgain(s,box,btn){btn.disabled=true;box.textContent='';const d=el('div','alt','The duck is thinking of another way…');box.append(d);
+ try{await askAI(`Juliette is a 6th grader who finds math hard and loves ducks. She is stuck on one step of this problem.
+Problem: ${hP.question}
+Step: ${s.explain}
+${s.ask?'Question for her: '+s.ask:''}
+Explain this step a different, simpler way in 3 to 5 short sentences. Use a duck or pond example if it really fits. Do NOT give the answer to her question. Plain text only, fractions like 3/4, no LaTeX or markdown.`,{maxTokens:600,tier:'default',onText:({text})=>{d.textContent=text}})}
+ catch(e){d.textContent=errText(e)}
+ finally{btn.disabled=false;btn.textContent='Explain it another way'}}
+
+showTab(location.hash==='#helper'?'helper':'pond');
+addEventListener('hashchange',()=>showTab(location.hash==='#helper'?'helper':'pond'));
+}
+</script></body></html>
