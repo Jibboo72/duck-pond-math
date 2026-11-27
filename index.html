@@ -92,10 +92,10 @@ main{max-width:1040px;margin:auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 64p
 #helper{padding:clamp(20px,3vw,36px) max(5vw,16px) 64px}.hwrap{max-width:720px;margin:auto}
 .hwrap>p{color:var(--soft);margin:8px 0 18px}
 .upl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.upl label{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);border:3px dashed var(--line);border-radius:20px;min-height:84px;font:600 19px Fredoka,sans-serif;cursor:pointer;padding:10px}
-.upl label:hover{border-color:var(--duck2)}
-.upl svg{width:34px;height:34px;flex:none}
-.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.upl .upbtn{display:flex;width:100%;color:var(--ink);align-items:center;justify-content:center;gap:10px;background:var(--card);border:3px dashed var(--line);border-radius:20px;min-height:84px;font:600 19px Fredoka,sans-serif;cursor:pointer;padding:10px}
+.upl .upbtn:hover{border-color:var(--duck2)}
+.upl svg{width:34px;height:34px;flex:none;pointer-events:none}
+.sr{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
 #preview{display:none;margin-top:14px;max-height:340px;max-width:100%;border-radius:16px;border:2px solid var(--line)}
 textarea{width:100%;font:17px Nunito,sans-serif;min-height:84px;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink);margin-top:14px;resize:vertical}
 .small{font-size:14px;color:var(--soft)}
@@ -148,11 +148,11 @@ textarea{width:100%;font:17px Nunito,sans-serif;min-height:84px;border:2px solid
   <h2 style="font-size:32px">Homework helper</h2>
   <p>Take a picture of your homework. The duck reads it and helps you solve it one small step at a time. You do the thinking, the duck gives hints.</p>
   <div class="upl">
-   <label for="cam" tabindex="0"><svg aria-hidden="true"><use href="#cam"/></svg>Take a photo</label>
-   <label for="pick" tabindex="0"><svg aria-hidden="true"><use href="#pic"/></svg>Choose a photo</label>
+   <button type="button" class="upbtn" id="camBtn"><svg aria-hidden="true"><use href="#cam"/></svg>Take a photo</button>
+   <button type="button" class="upbtn" id="pickBtn"><svg aria-hidden="true"><use href="#pic"/></svg>Choose a photo</button>
   </div>
-  <input type="file" id="cam" class="sr" accept="image/*" capture="environment">
-  <input type="file" id="pick" class="sr" accept="image/*">
+  <input type="file" id="cam" class="sr" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+  <input type="file" id="pick" class="sr" accept="image/*" tabindex="-1" aria-hidden="true">
   <img id="preview" alt="Your homework photo">
   <textarea id="htext" placeholder="Or type the problem here, like: 2/3 + 1/4  (you can also add a note, like &quot;just number 5&quot;)"></textarea>
   <div class="actions" style="justify-content:flex-start"><button class="big" id="solve">Help me solve it</button></div>
@@ -403,7 +403,7 @@ async function onFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;
  catch(err){hImg=null;showErr("That picture didn't open. Try taking the photo again, or choose a different one.")}
  e.target.value=''}
 $('#cam').onchange=onFile;$('#pick').onchange=onFile;
-document.querySelectorAll('.upl label').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#'+l.htmlFor).click()}});
+$('#camBtn').onclick=()=>$('#cam').click();$('#pickBtn').onclick=()=>$('#pick').click();
 function showErr(t){hout.textContent='';const d=el('div','err');d.textContent=t;hout.append(d)}
 const PROMPT=t=>`You are a patient, upbeat math tutor for Juliette, a 6th grader. Math is her hardest subject (especially fractions and geometry) and she is building confidence. She loves ducks.
 ${hImg?'The attached photo is her homework.':''}${t?`\nShe also typed: """${t}"""`:''}
