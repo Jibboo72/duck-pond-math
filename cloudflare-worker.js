@@ -1,5 +1,5 @@
 // Duck Pond Math homework helper.
-// Keeps the Anthropic API key secret. Only answers the Duck Pond Math site, and only with the family code.
+// Keeps the Anthropic API key secret. Only answers the Duck Pond Math site. No family code needed.
 const ALLOWED = ['https://jibboo72.github.io'];
 const MODEL = 'claude-sonnet-5-5';
 
@@ -19,9 +19,6 @@ export default {
 
     let body;
     try { body = await req.json(); } catch { return reply({ error: 'bad_request' }, 400); }
-
-    const code = String(body.code || '').trim().toLowerCase();
-    if (!env.FAMILY_CODE || code !== env.FAMILY_CODE.trim().toLowerCase()) return reply({ error: 'bad_code' }, 401);
 
     const prompt = String(body.prompt || '').slice(0, 8000);
     const image = typeof body.image === 'string' ? body.image : '';

@@ -440,9 +440,10 @@ async function askAI(prompt,{image,maxTokens=3000,onText,tier='complex',onWait}=
   const r=await sample(prompt,opts);return r.text||''}
  if(!WORKER_URL||WORKER_URL.startsWith('__'))throw{code:'no_helper'};
  const image64=image?await b64(image):'';
- for(let attempt=0;attempt<3;attempt++){let code=getCode();if(!code){code=await askCode(attempt>0);if(onWait)onWait()}
+ let code=getCode();
+ for(let attempt=0;attempt<3;attempt++){
   const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,prompt,image:image64,maxTokens})});
-  if(r.status===401){setCode('');continue}
+  if(r.status===401){setCode('');code=await askCode(attempt>0);if(onWait)onWait();continue}
   const d=await r.json().catch(()=>({}));
   if(!r.ok)throw{code:d.error||'upstream',status:d.status||r.status};
   const t=String(d.text||'');if(onText)onText({text:t});return t}
@@ -459,7 +460,7 @@ async function solve(){const t=$('#htext').value.trim();
  const btn=$('#solve');btn.disabled=true;hout.textContent='';
  const th=el('div','thinking');th.innerHTML=DUCK();th.append(el('span','',hImg?'The duck is reading your homework…':'The duck is thinking…'));
  const showTh=()=>{if(!th.isConnected)hout.append(th)};
- try{if(!inClaude()&&!getCode())await askCode(false);showTh();
+ try{showTh();
   const s=await askAI(PROMPT(t),{image:hImg,maxTokens:4000,onWait:showTh});
   let data=null;try{data=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}catch(e){}
   th.remove();
